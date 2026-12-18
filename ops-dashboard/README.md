@@ -13,6 +13,10 @@ npm start
 
 Open [http://localhost:3000](http://localhost:3000). `npm install` also installs the frontend dependencies through the root `postinstall` script. For development, run `npm run dev` and open the Vite URL it prints. Run the checks with `npm test`.
 
+## Deploy to Vercel
+
+The Vercel config builds the Vite page into `web/dist` and deploys the four `/api/*` handlers as Node functions. If the GitHub repository contains this project inside an `ops-dashboard/` subdirectory, set the Vercel project's **Root Directory** to `ops-dashboard`; if this project is the repository root, leave that setting at `.`. Then redeploy. The Vercel deployment should serve `/api/summary` as JSON instead of returning the SPA HTML page.
+
 ## What is included
 
 - Express API routes for summary metrics, daily time series, service names, and data-quality issues.

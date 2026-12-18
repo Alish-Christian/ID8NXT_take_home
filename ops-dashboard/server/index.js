@@ -2,13 +2,13 @@ import express from 'express'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import raw from '../data/service-usage.json' with { type: 'json' }
 import { clean } from './clean.js'
 import { buildSummary, summarize } from './metrics.js'
 import { findInsights } from './insights.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const projectRoot = path.resolve(here, '..')
-const raw = JSON.parse(fs.readFileSync(path.join(projectRoot, 'data', 'service-usage.json'), 'utf8'))
 const cleaned = clean(raw)
 
 function parseDate(value, name) {
@@ -27,7 +27,7 @@ function filteredRows(query) {
     && (!from || row.date >= from) && (!to || row.date <= to))
 }
 
-export function createApp() {
+export function createApp({ serveStatic = true } = {}) {
   const app = express()
   app.get('/api/summary', (req, res) => {
     try {
@@ -55,7 +55,7 @@ export function createApp() {
   app.get('/api/quality', (_req, res) => res.json({ issues: cleaned.issues }))
 
   const distPath = path.join(projectRoot, 'web', 'dist')
-  if (fs.existsSync(distPath)) {
+  if (serveStatic && fs.existsSync(distPath)) {
     app.use(express.static(distPath))
     app.get('*path', (_req, res) => res.sendFile(path.join(distPath, 'index.html')))
   }

@@ -1002,7 +1002,7 @@ tbody tr:focus-visible {
 
 @media (max-width: 600px) {
   .dashboard {
-    width: min(100% - 28px, 480px);
+    width: calc(100% - 28px);
     padding-top: 22px;
   }
 
@@ -1114,5 +1114,41 @@ tbody tr:focus-visible {
 
   .attention-skeleton {
     height: 96px;
+  }
+}
+
+@media (max-width: 380px) {
+  .dashboard {
+    width: calc(100% - 20px);
+    padding-top: 18px;
+  }
+
+  .intro-strip,
+  .quality-panel {
+    padding: 12px;
+  }
+
+  .kpi-card {
+    padding: 14px;
+  }
+
+  .kpi-support {
+    gap: 5px;
+  }
+
+  .delta {
+    gap: 2px;
+    padding-right: 6px;
+    padding-left: 6px;
+    font-size: 9px;
+  }
+
+  .sparkline,
+  .sparkline-empty {
+    width: 68px;
+  }
+
+  .chart-wrap svg {
+    height: 190px;
   }
 }

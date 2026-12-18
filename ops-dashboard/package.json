@@ -1,0 +1,21 @@
+{
+  "name": "ops-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "npm install --prefix web",
+    "start": "npm run build:web && node server/index.js",
+    "dev": "concurrently \"node server/index.js\" \"npm --prefix web run dev\"",
+    "build:web": "npm --prefix web run build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}
